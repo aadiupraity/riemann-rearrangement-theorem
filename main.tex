@@ -1,0 +1,547 @@
+\documentclass[12pt, size = a5]{article}
+\usepackage{graphicx}
+\usepackage{amsmath,amsthm}
+
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{enumitem}
+%\geometry{margin=1in}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Rearranging $\infty$}
+
+\fancyhead[R]{{\thepage}}
+
+\definecolor{myYellow}{HTML}{FFF799}
+\definecolor{myYelloww}{HTML}{FFFAC2}
+\definecolor{myBlue}{HTML}{a1c2e6}
+\definecolor{myBluee}{HTML}{d4e4f5}
+\title{Rearranging Infinity}
+\author{Aadi Upraity \\
+{\small Centre for Mathematical Outreach, MAX}}
+\date{August 2025}
+
+
+\newtcolorbox{defi}[1]{%
+  title=#1,
+  colback=myYelloww,
+  colframe=myYellow,
+  coltitle=black,
+  boxrule=0.8pt,
+  arc=4pt,
+  enhanced,
+  borderline={1pt}{0pt}{black},
+  left=10pt, right=10pt, top=10pt, bottom=10pt,
+  overlay={
+    \draw[black,line width=1pt] 
+      ([xshift=0pt,yshift=-18pt]frame.north west) -- 
+      ([xshift=0pt,yshift=-18pt]frame.north east);
+  }
+}
+
+\newtcolorbox{theo}[1]{%
+  title=#1,
+  colback=myBluee,
+  colframe=myBlue,
+  coltitle=black,
+  boxrule=0.8pt,
+  arc=4pt,
+  enhanced,
+  left=10pt, right=10pt, top=10pt, bottom=10pt,
+  borderline={1pt}{0pt}{black},
+  overlay={
+    \draw[black,line width=1pt] 
+      ([xshift=0pt,yshift=-18pt]frame.north west) -- 
+      ([xshift=0pt,yshift=-18pt]frame.north east);
+  }
+}
+
+\begin{document}
+
+\maketitle
+We assume that the reader knows what a sequence is and is aware about the classic condition for convergence of a sequence, the Cauchy criteria for convergence of a sequence in $\mathbb{R}$, and  the fact that monotonically increasing sequences that are bounded above are convergent. I've skipped some steps in some proofs so that the reader can fill in the gap themselves. Color code for the handout: Yellow for definitions, Blue for theorems. Inspired from \textit{``Measure, Integration and Real Analysis"} by \textbf{S. Axler}. Given below are the pre requisites to understand this lecture (or handout). 
+\begin{defi}{0.1: \textit{Convergence of a sequence}}
+    The sequence $\{x_n\}_{n\geq1}$ is said to  converge to $x$ if: \\
+$\forall \: \varepsilon>0$, there exists $k\in \mathbb{N}$ such that $|x_n-x|<\varepsilon$ if $n\geq k$.
+\end{defi}
+\begin{defi}{0.2: \textit{Cauchy sequences}}
+    A sequence $\{x_n\}_{n\geq0}$ is said to be \textit{Cauchy} if $\forall\;\varepsilon>0$ there exists $n_0\in\mathbb{N}$ such that for natural numbers $n$ and $m$: \\
+    $$n,m\geq n_0\implies |x_n-x_m|<\varepsilon$$
+\end{defi}
+
+\begin{theo}{0.3: \textit{Cauchy criteria}}
+    Let $\{x_n\}_{n\geq1}$ be a sequence of real numbers, then the following holds true:
+    $$\{x_n\}\text{ is Cauchy} \iff \{x_n\}\text{ converges}$$
+\end{theo}
+
+\newpage
+\section{Introduction to series}
+\vspace{1em}
+\begin{defi}{1.1: \textit{Series definition}}
+     A series is defined as the infinite sum of the terms of a sequence. Or more clearly, for a sequence $x_1,x_2,..$, the corresponding series is defined as $$\sum_{i=1}^\infty x_i$$
+\end{defi}
+
+\textbf{Remark}: In some cases, we may encounter the indices of the sum starting from $n=0$ or $n=k$ for some natural number, that is, 
+$$\sum_{n-0}^\infty x_n,\quad\qquad \sum_{n=5}^\infty x_n, \qquad\quad\sum_{n=k}^\infty x_n$$
+
+The notation $\sum x_i$ will be used without the indices ($i=1,\infty$) throughout this handout. \\
+We are interested in the convergence of this series, but in real life, it's obvious that we won't add every single term from the sequence to check whether it gives a finite value or not. So we use the following definition of convergence of a series: 
+
+\begin{defi}{1.2: \textit{Convergence of Series}}
+    A series is said to be convergent if the sequence of its partial sums converge. Which means that a given series $\sum x_n$ converges if its sequence of partial sums $S_1,S_2,...$ converges, where $$S_N=\sum_{i=1}^Nx_i$$ From the definition of convergence of a sequence, a series is said to converge to $S$ if $\forall \:\varepsilon>0$ there exists $k\in \mathbb{N}$ such that $|S_n-S|<\varepsilon$ if $n\geq k$.
+\end{defi}
+
+\noindent\textit{Think of partial sums like stacking blocks; convergence means the tower settles to a fixed height without wobbling.} \\
+
+\noindent For example, consider the geometric series $$\sum_{n=1}^\infty\left(\frac{1}{2}\right)^n$$
+In 11th, we all said that this converges to 1. So let's prove it rigorously.  \\
+\begin{proof}
+    Consider its sequence of partial sums 
+\begin{align*}
+    S_N&=\sum_{i=1}^N\left(\frac{1}{2}\right)^i \\
+    &=1-\frac{1}{2^N}\\
+ \implies \lim_{N\to\infty}S_N&=1 
+\end{align*}
+\end{proof}
+
+\begin{theo}{1.3: \textit{The terms of any convergent series converge to 0}}
+    If $\sum_{n=1}^\infty a_n$ is convergent, then
+    $$\lim_{n\to\infty}a_n=0$$
+\end{theo}
+\begin{proof}
+    Since $\sum a_n$ converges, by (1.2), it's sequence of partial sums $\{S_n\}$ converges to say $S$. Now, consider the following:
+    \begin{align*}
+        S_{n-1}&=a_1+a_2+\cdots+a_{n-1} \\
+        S_{n}&=a_1+a_2+\cdots+a_{n-1}+a_n \\
+        \implies S_n-S_{n-1} &=a_n \\
+        \implies \lim_{n\to\infty}(S_n-S_{n-1}) &= \lim_{n\to\infty}a_n \\
+        \implies S-S&=\lim_{n\to\infty}a_n \\
+        \implies \lim_{n\to\infty} a_n&=0
+    \end{align*}
+\end{proof}
+Now, a natural question that arises is whether or not the converse is true. The answer to this is hidden somewhere in this handout, find it. 
+Lastly, we give the Cauchy criteria for convergence of a series in $\mathbb{R}$. The proof follows trivially from the Cauchy criteria for convergence of the sequence of partial sums.
+\begin{theo}{1.4: \textit{Cauchy criteria for convergence of Series}}
+    Let $\sum_{n=1}^\infty x_n$ be a series with $x_i \in \mathbb{R}$. Then the series is convergent if and only if the sequence of its partial sums $\{S_n\}$ is Cauchy, that is:  \\
+    $
+    \sum_{n=1}^\infty x_n \text{ converges} \iff \forall \; \varepsilon>0, \; \exists \;k\in\mathbb{N}$ such that, +
+    for natural number $n,m$:
+    $$n> m\geq k \implies \left|\sum_{i=m+1}^nx_i\right| <\varepsilon $$
+    
+\end{theo}
+The proof of this follows from {\color{blue} 0.2, 0.3} and {\color{blue} 1.2}.
+
+\begin{defi}{1.5: \textit{Tail of a series} (Not discussed)}
+    The term $$\sum_{i=m+1}^nx_i$$ is called the tail of the series $\sum x_n$
+\end{defi}
+\noindent\textbf{Remark}: To show that a series is divergent, showing that its a recurring tail is greater than a specific positive number $\zeta$ is sufficient, for if $\varepsilon<\zeta$ then $\sum_{i=m+1}^nx_n>\zeta> \varepsilon$ no matter the choice of $m,n$. \\
+By the term \textit{recurring tail} we mean a tail whose upper and lower limits are unbounded. 
+For example, proving $\sum_{i=3^n}^{4^n}x_i > \zeta$ or proving $\sum_{i=3n}^{10^n}x_i > \zeta$ works, but proving $\sum_{i=23}^{22438}x_i >\zeta$ or $\sum_{i=13}^{78n} x_i > \zeta$ does not prove divergence. I encourage you to think why statement holds.
+
+\vspace{1em}
+\hrule
+\newpage
+\section{An interesting series}
+
+\begin{defi}{2.1: \textit{Alternating Series}}
+A series whose terms alternate in sign, typically of the form
+\[
+\sum_{n=1}^\infty (-1)^{n+1} a_n, \quad a_n > 0,
+\]
+is called an alternating series.
+\end{defi}
+
+\begin{theo}{2.2: \textit{The Leibniz Alternating Series test}} 
+    If: \\
+    (a) $a_n\geq a_{n+1}$ for all $n\in \mathbb{N}$, and \\
+    (b) $\lim_{n\to\infty} a_n=0$, \\
+    then the series $\sum_{n=1}^\infty(-1)^{n+1}a_n$ converges. 
+\end{theo}
+\begin{proof}
+    Since
+\[
+a_1 \geq a_2 \geq a_3 \geq \cdots,
+\]
+we have the inequalities
+\[
+a_1 \geq a_1 - a_2 + a_3 \geq a_1 - a_2 + a_3 - a_4 + a_5 \geq \cdots,
+\]
+and
+\[
+a_1 - a_2 \leq a_1 - a_2 + a_3 - a_4 \leq a_1 - a_2 + a_3 - a_4 + a_5 - a_6 \leq \cdots,
+\]
+which means that the sequence \( (S_{2n+1}) \) is monotone decreasing and \( (S_{2n}) \) is monotone increasing.
+
+Also, since
+\[
+S_{2n+1} = S_{2n} + a_{2n+1} > S_{2n}
+\]
+for every \( n \), both sequences are bounded and hence convergent.
+
+To see that \( S_{2n+1} \) and \( S_{2n} \) converge to the same limit, observe that
+\[
+\lim_{n \to \infty} (S_{2n+1} - S_{2n}) = \lim_{n \to \infty} a_{2n+1} = 0.
+\] 
+Since $\{S_{2n+1}\}$ and $\{S_{2n}\}$ converge to the same limit, the sequence $\{S_n\}$ converges. 
+\end{proof}
+
+\noindent\textbf{Justification of the last step}:
+\begin{proof}
+    Let \( \varepsilon > 0 \). Since \( S_{2n} \to L \), there exists \( N_1 \in \mathbb{N} \) such that for all \( n \geq N_1 \),
+\[
+|S_{2n} - L| < \varepsilon
+\]
+
+Similarly, since \( S_{2n+1} \to L \), there exists \( N_2 \in \mathbb{N} \) such that for all \( n \geq N_2 \),
+\[
+|S_{2n+1} - L| < \varepsilon
+\]
+
+Let \( N = \max(2N_1, 2N_2 + 1) \). Then for all \( n \geq N \), we consider two cases:
+
+If \( n \) is even, say \( n = 2k \), then \( k \geq N_1 \), so:
+\[
+|S_n - L| = |S_{2k} - L| < \varepsilon
+\]
+
+If \( n \) is odd, say \( n = 2k + 1 \), then \( k \geq N_2 \), so:
+\[
+|S_n - L| = |S_{2k+1} - L| < \varepsilon
+\]
+
+Thus, in both cases, \( |S_n - L| < \varepsilon \) for all \( n \geq N \). Therefore,
+\[
+\lim_{n \to \infty} S_n = L
+\]
+\end{proof}
+
+\noindent Question: Does the following series converge?
+\[
+\sum_{n=1}^\infty \frac{(-1)^{n+1} \left(\frac{2}{3}\right)^n}{n}.
+\]
+At first glance, the Alternating Series Test tells us that this series converges.
+
+\noindent But the more interesting question is: \textit{to what value does it converge?}
+
+Recall the Taylor expansion of the natural logarithm function:
+\[
+\ln(1+x) = \sum_{n=1}^\infty (-1)^{n+1} \frac{x^n}{n} \quad \text{for } -1<x\leq1
+\]
+
+Comparing the two, we see that our series converges to 
+\[
+\ln\left(1 + \frac{2}{3}\right) = \ln\left(\frac{5}{3}\right).
+\]
+
+\begin{defi}{2.3: \textit{Absolute convergence}}
+A series \(\sum a_n\) is said to be \textbf{absolutely convergent} if the series of absolute values \(\sum |a_n|\) converges.
+\end{defi}
+
+For example, consider $\sum(\frac{-1}{2})^n$. Since $\sum |(\frac{-1}{2})^n|=\sum(\frac{1}{2})^n$ converges, we say the series $\sum(\frac{-1}{2})^n$ converges \textit{absolutely}. 
+
+\begin{theo}{2.4: \textit{Does absolute convergence imply convergence?} (Not discussed)}
+    Does the convergence of $\sum|a_n|$ imply the convergence of $\sum a_n$? The answer is yes.
+\end{theo}
+
+\noindent Proof follows quite easily from the Cauchy criteria of convergence of partial sums and the triangle inequality. \\
+
+\noindent Question: Does the series discussed before {\color{blue}2.3} converge absolutely? That is, does the series
+\[
+\sum_{n=1}^\infty \frac{\left(\frac{2}{3}\right)^n}{n}
+\]
+converge?
+
+
+\noindent The answer is yes. This can be verified by the Taylor expansion of \(\ln(1-x)\) and is equal to \(\ln(3)\).
+
+
+\noindent It is trivially true that a convergent series of only nonnegative terms is absolutely convergent, and similarly for only nonpositive terms. What's interesting is the behavior of alternating series like the one discussed above.
+
+Let's now look at a famous series.
+\
+
+\begin{tcolorbox}[title=2.5: \textit{The harmonic series},
+  colback=myYelloww,
+  colframe=myYellow,
+  coltitle=black,
+  boxrule=0.8pt,
+  arc=4pt,
+  enhanced,
+  borderline={1pt}{0pt}{black},
+  left=10pt, right=10pt, top=10pt, bottom=10pt,
+  overlay={
+    \draw[black,line width=1pt] 
+      ([xshift=0pt,yshift=-16pt]frame.north west) -- 
+      ([xshift=0pt,yshift=-16pt]frame.north east);
+  }]
+    $$\sum_{n=1}^\infty\frac{1}{n}$$
+\end{tcolorbox}
+
+\begin{theo}{2.6: \textit{Divergence of the harmonic series} (Proof not discussed)}
+    The harmonic series as defined above diverges.
+\end{theo}
+
+\begin{proof}
+    Consider the harmonic series:
+\[
+H_n = \sum_{k=1}^n \frac{1}{k}
+\]
+
+We want to show that this series \emph{does not converge}. One way to prove this is by using the Cauchy convergence criterion for series.
+
+So, for convergence, the \textit{tail}, as defined in {\color{blue} 1.5} must become arbitrarily small.
+
+\vspace{0.75em}
+\noindent
+Let’s now apply this to the harmonic series. We'll construct a sequence of partial sums and show that its tails don’t get small.
+
+Choose \( m = 2^n \), and consider the sum from \( k = 2^n + 1 \) to \( 2^{n+1} \). That is:
+\[
+\sum_{k=2^n+1}^{2^{n+1}} \frac{1}{k}
+\]
+
+Since each term in this sum is at least \( \frac{1}{2^{n+1}} \), and there are \( 2^{n+1} - 2^n = 2^n \) terms, we get:
+\[
+\sum_{k=2^n+1}^{2^{n+1}} \frac{1}{k} \geq 2^n \cdot \frac{1}{2^{n+1}} = \frac{1}{2}
+\]
+
+So, no matter how far out in the sequence you go, you can always find a block of terms that sum to at least \( \frac{1}{2} \).
+
+This violates Cauchy's criterion: the tails of the harmonic series never become arbitrarily small. Therefore, the series does \textbf{not} converge.
+
+\[
+\sum_{k=1}^\infty \frac{1}{k} = \infty
+\]
+
+\end{proof}
+\noindent Given below is another proof of the same result.
+\begin{proof}
+    As we can see from the image given below that the area between the given function and the $x$ axis is less than the sum of the area formed by the rectangles of size $1,\frac{1}{2},\frac{1}{3},...$ 
+    \begin{align*}
+        \sum_{n=1}^\infty\frac{1}{n}&\geq\int_1^\infty\frac{1}{x}\; dx \\
+        &=\left[\ln |x|\right]_1^\infty
+    \end{align*}
+    \begin{center}
+    \includegraphics[width=\linewidth]{image_2025-08-06_183941103.png}
+    \end{center}
+    
+    The right hand side of this inequality diverges and hence, so does the left hand side. 
+\end{proof}
+
+\begin{defi}{2.7: \textit{The alternating harmonic series}}
+\[
+\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}.
+\]
+\end{defi}
+\noindent Does it converge? Does it converge absolutely? \\
+Using the Taylor expansion of \(\ln(1+x)\), we see that this series converges to \(\ln(2)\).
+
+However, the series of absolute values, the harmonic series
+\[
+\sum_{n=1}^\infty \frac{1}{n},
+\]
+as proven above, is divergent. 
+
+\begin{defi}{2.8: \textit{Conditional convergence}}
+A series \(\sum a_n\) is said to be \textbf{conditionally convergent} if \(\sum a_n\) converges but \(\sum |a_n|\) diverges.
+\end{defi}
+So, the alternating harmonic series is conditionally convergent. \\
+This subtle difference between absolute and conditional convergence leads to some very surprising and beautiful results, which we will explore in the upcoming sections. \\
+
+\hrule
+\section{Rearrangements}
+\vspace{1em}
+Now that we have established what series are, let's talk about their commutative and associative nature. 
+
+\begin{defi}{3.1: \textit{Rearrangement}}
+    Let $\{k_n\}, \;n=1,2,...$ be a sequence in which every positive integer appears exactly once, that is, $\{k_n\}$ is a bijection from $\mathbb{N} \to \mathbb{N}$. Putting:
+    $$ a_n' = a_{k_n} \quad n=1,2,...$$
+    We say $ \sum a_n'$ is a rearrangement of $\sum a_n$
+\end{defi}
+\noindent Consider a rearrangement of the alternating harmonic series as follows:
+
+$$ S = 1 + \frac{1}{3} - \frac{1}{2} + \frac{1}{5}+\frac{1}{7}-\frac{1}{4}+\frac{1}{9}+\frac{1}{11}-\frac{1}{6}+\cdots$$
+
+\noindent Assume that this series converges to $\ln (2)$, like our intuition says. 
+Let $S_n$ denote the partial sums of this series.
+
+Since $$ \frac{1}{4k-3} + \frac{1}{4k-1} - \frac{1}{2k} = \frac{8k-4}{(4k-1)(4k-3)(2k)} > 0 \implies S_3 < S_6 < S_9 < \cdots$$
+
+Clearly, $$ S = \ln (2) \approx 0.69314... < S_3 = 1 + \frac{1}{3} - \frac{1}{2} = \frac{5}{6}$$
+
+Which implies $$ S < S_3 < S_6 < S_9 < \cdots \implies S < \lim_{n\to\infty}  S_n=S$$ which is a clear contradiction (Source for above -- \textbf{W. Rudin}: Principles of Mathematical Analysis)
+So clearly, not all series' are commutative. But what about associativity? As it turns out, all convergent series are associative. I encourage you to prove this result by yourself. 
+
+To hammer home the absurdity of rearrangements, let's observe another manipulation of the alternating harmonic series .
+
+$$ S = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \cdots$$
+
+Multiply both sides by 2: 
+$$ 2S = 2 - 1 + \frac{2}{3} - \frac{1}{2} + \frac{2}{5} - \frac{1}{3} + \frac{2}{7} - \frac{1}{4} +\frac{2}{9} - \frac{1}{5} \cdots $$
+
+Collect terms with the same denominator: $$ 2S = (2 - 1) + \left( \frac{2}{3} - \frac{1}{3} \right) - \frac{1}{2} + \left( \frac{2}{5} - \frac{1}{5}\right) - \frac{1}{4} + \cdots $$
+
+We get $$ 2S = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \cdots = S \implies S = 0$$ 
+
+So we have $\ln2=0?$ Of course not. So what's happening? 
+The above manipulation was performed by P. Dirichlet in 1827. So, before we get back to this, let's see the type of series that do respect commutativity.  
+
+\begin{theo}{3.2: \textit{Absolutely convergent series under rearrangements}}
+    If a series $\sum_{n=1}^{\infty}a_{n}$ is absolutely convergent and if $m_{1}, m_{2}, ...$ is a permutation of the sequence of positive integers, then 
+$$
+\sum_{n=1}^{\infty}a_{m_{n}}=\sum_{n=1}^{\infty}a_{n}
+$$
+\end{theo}
+\begin{center}
+    {\footnotesize \textbf{Kuratowski}: Introduction to Calculus}
+\end{center}
+\begin{proof}
+    Let $\varepsilon>0$. The series $|a_{1}|+|a_{2}|+...$ being convergent, there exists a $k$ such that 
+\begin{align}
+\sum_{i=k+1}^{\infty}|a_{i}|<\varepsilon
+\end{align}
+
+Since the sequence $\{m_{n}\}$ contains all positive integers, a number $r$ exists such that the numbers $1,2,3,...,k$ all appear among the numbers $m_{1},m_{2},...,m_{r}$. But each positive integer appears in the sequence only once; therefore we have $m_{n}>k$ for each $n>r$. So by a given $n>r$, if we cancel the numbers $1,2,...,k$ in the system $m_{1},m_{2},...,m_{r},...,m_{n},$ then there remain in this system only numbers grater than $k$ (and different one from another). Thus, writing $s_{n}=a_{1}+...+a_{n}$ and $t_{n}=a_{m_{1}}+...+a_{m_{n}}$ and reducing in the difference $t_{n}-s_{n}$ the terms with equal indices, we obtain as remaining terms only terms with indices greater than $k$. This (and the formula for the absolute value of a sum) implies
+$$
+|t_{n}-s_{n}|\le\sum_{i=k+1}^{\infty}|a_{i}|,\qquad\text{whence}\qquad|t_{n}-s_{n}|<\varepsilon\text{ by (1).}
+$$
+Since the last inequality holds for each $n>r$, we obtain
+$$
+\lim_{n\to\infty}t_{n}=\lim_{n\to\infty}s_{n}.
+$$
+This is equivalent to the statement of {\color{blue}3.2}
+\end{proof}
+
+So now we have established that \textit{absolutely} convergent series follow commutativity, whereas our example of the conditionally convergent alternating harmonic series showed us that not all conditionally convergent series obey commutativity. \\
+\hrule
+\newpage
+\section{Riemann}
+\vspace{1em}
+
+What if I (Riemann) told you that a conditionally convergent series can converge to, well \textit{\textbf{anything}}! Or even diverge!! One might think that it's absurd, but it is as true as a mathematical statement can get. It takes a lot of time to understand the gravity of this statement, it essentially says that $\sum\frac{(-1)^n}{n}$ can converge to $\pi$, $e$, $\pi+e$, $0.44232119480039$, $(\ln2)^\pi$, and everything in the \textit{extended} real number line. Let's first state the theorem formally, then we'll build our intuition towards this result. 
+\begin{theo}{4.1: \textit{Riemann Rearrangement Theorem, Strong form}}
+    Let $\sum a_n$ be a conditionally convergent series of real numbers. Suppose
+
+$$ -\infty \leq \alpha \leq \beta \leq \infty$$
+
+then, there exists a rearrangement $\sum a_n'$ with partial sums $s_n'$ such that
+
+$$ \liminf s_n' = \alpha, \quad \limsup s_n' = \beta$$
+\end{theo}
+But, to keep it simple we will prove the weaker form of the theorem. 
+\begin{theo}{4.2: \textit{Riemann Rearrangement Theorem, Weak form}}
+    Let $\sum a_n$ be a conditionally convergent series of real numbers. Suppose
+
+$$ -\infty <\zeta < \infty$$
+
+then, there exists a rearrangement $\sum a_n'$ with partial sums $s_n'$ such that
+
+$$ \lim_{n\to\infty}  s_n' = \zeta$$
+\end{theo}
+
+First, to get an intuition of what we will do, look at this graph, and you may revisit this multiple times throughout this proof to understand the visual nature of this proof, it's especially useful in \textbf{step 2}. \\
+
+\includegraphics[width=\textwidth]{image_2025-08-06_030747362.png}
+\begin{proof}
+    \textbf{Step 1: Prove divergence of positive series and negative component series} \\
+    
+Let $ p_n = \frac{|a_n| + a_n}{2}$ and $ q_n = \frac{|a_n| - a_n}{2}$, then $ p_n-q_n=a_n, \;p_n+q_n = |a_n|$. 
+
+Now, for example, in our harmonic series, the sequences $p_n$ and $q_n$ will be given by: $$ p_n = 1,0,\frac{1}{3},0,\frac{1}{5},0,\frac{1}{7},...$$ and 
+$$ q_n = 0,\frac{1}{2},0,\frac{1}{4},0,\frac{1}{6},...$$
+So essentially, these sequences separate out our conditionally convergent series into its negative and positive components, both with absolute values. \\
+
+So, now we claim that $ \sum p_n$ and $ \sum q_n$ BOTH diverge. 
+\begin{proof}
+    If both are convergent, then $\sum (p_n+q_n) = \sum |a_n|$ would converge , which contradicts the fact that $\sum a_n$ is conditionally convergent. And, since
+
+$\sum a_n = \sum (p_n - q_n) = \sum p_n - \sum q_n$
+
+Thus, the divergence of exactly one of $\sum p_n$ or $\sum q_n$ implies the divergence of $\sum a_n$, we again obtain a contradiction. 
+
+Hence, BOTH of these series MUST diverge.
+\end{proof}
+  
+
+\noindent \textbf{Step 2: Converging a rearrangement to the desired values.} \\
+
+Let $P_1,P_2,P_3,...$ denote the nonnegative terms of $a_n$, in the order that they occur. And let $Q_1,Q_2,Q_3,...$ be the absolute values of the negative terms of $a_n$, in the order that they occur. Now the series $\sum P_n, \sum Q_n$ differ from $\sum p_n, \sum q_n$ only by 0 terms, thus they also must be divergent. 
+
+Now, we shall construct sequences $\{m_n\},\{k_n\}$ such that:
+$$P_1+\cdots + P_{m_1} - Q_1-\cdots - Q_{k_1}+P_{m_1+ 1}+\cdots + P_{m_2}-Q_{k_1+1}-\cdots Q_{k_2}+\cdots \quad(1)$$
+Which is clearly a rearrangement of $\sum a_n$, that satisfies our hypothesis. 
+
+Let $m_1,k_1$ be the smallest integers such that 
+
+$$ P_1 + \cdots + P_{m_1} > \zeta,$$
+$$ P_1 + \cdots + P_{m_1} - Q_1 - \cdots - Q_{k_1} < \zeta $$
+
+Let $m_2,k_2$ be the smallest integers such that 
+
+$$ P_1 + \cdots + P_{m_1} - Q_1 - \cdots - Q_{k_1} + P_{m_1+1} + \cdots P_{m_2}> \zeta,$$
+$$ P_1 + \cdots + P_{m_1} - Q_1 - \cdots - Q_{k_1} + P_{m_1+1} + \cdots P_{m_2} - Q_{k_1+1}-\cdots - Q_{k_2}< \zeta$$
+
+And continue like this. Now, the answer to why we can choose such numbers $ k_1,k_2,..,$ and $ m_1,m_2,...$ lies in the fact that $P_n$ and $Q_n$ diverge, so we can always find an index range $\{k,k+1,...,j\}$ such that $\sum P_i >t$ for any positive real number $t$. And similarly, we can always subtract a certain sum from the above value to be just below $t$. The key intuition here is to \textit{overshoot} with the positive terms and then \textbf{just} \textit{undershoot} with the negative terms. \\
+
+\noindent\textbf{Step 3: Proving convergence} \\
+
+Now, let $x_n,y_n$ denote the partial sums of $ (1)$  upto $ P_{m_n},-Q_{k_n}$ respectively, that is the sum upto the n-th positive block and the n-th negative block
+
+$$|x_n - \zeta| \leq P_{m_n}, \quad |y_n - \zeta| \leq Q_{k_n}$$
+
+First inequality is proven by the fact that $\zeta <x_n$ (by construction) $\implies 0 < |x_n - \zeta|$, now, since $m_n$ is chosen to be the SMALLEST integer such that $x_n$ exceeds $ \zeta$, we have  $$ \zeta \geq x_n - P_{m_n} \implies P_{m_n} \geq |x_n - \zeta| \implies |x_n - \zeta| \leq P_{m_n}$$ you can try to prove the second inequality in similar fashion. 
+
+Thus, as $n\to\infty, P_{m_n} \to 0$ and $ Q_{k_n} \to 0$ (due to convergence of $ \sum a_n$),
+So, $x_n \to \zeta$ and similarly, $y_n \to \zeta$. Both of which are subsequences ($\limsup$ and $\liminf$ respectively) of a rearrangement of the given series.
+\end{proof}
+
+This is a very technical proof but I hope you have an intuition from the graphs presented.
+
+\vspace{1em}
+\hrule
+\section{Exercises} 
+\vspace{1em}
+\begin{enumerate}
+    \item Prove that if $|r|<1$ then the geometric series $\sum_{n=1}^\infty r^n$ converges.
+    \item For $|r|<1$, let $\sum_{n=1}^\infty r^n>1$ does there exist a rearrangement of the series $\sum_{n=1}^\infty r^n$ such that it converges to $\sin(e)$.
+    \item 
+Let's say you have an account in the \textit{Harmonic Bank}, who will credit any amount from the sequence $\{\frac{2}{3},\frac{4}{15},\frac{6}{35},\frac{8}{63},...\}$ and debit any amount from the sequence $\{\frac{3}{8},\frac{5}{24},\frac{7}{48},\frac{9}{80},...\}$ to your account. But the caveat is that you need to credit all of the numbers in the first sequence and debit all of the numbers in the second, so that there is no one can get infinite money just by crediting into his/her account. So from what you've learnt, Whats the maximum amount that you can have in your bank? (You may use any one of the exercises)
+    \item Prove {\color{blue} 2.4}.
+    \item Classify the following as conditionally convergent, absolutely convergent or divergent.
+    \begin{enumerate}[label=\alph*)] % gives a), b), c), ...
+    \item $\sum\frac{\sin n}{n^2}$
+    \item $\sum(-1)^{n+1}\frac{n}{n+1}$
+    \item $\sum (-1)^{n+1}\frac{1}{\sqrt{n}}$
+    \end{enumerate}
+    \item Is the rearrangement in {$\color{blue} 4.2$} unique?
+    \item ($\star$) Prove the Weak form of the Riemann Rearrangement Theorem for any $\zeta\in\overline{{\mathbb{R}}}$. Here $\overline{\mathbb{R}} =\mathbb{R}\;\cup \;\{-\infty,\infty\}$ denotes the extended real numbers.
+\item ($\star$) Prove the Strong form of the Riemann Rearrangement Theorem.
+\end{enumerate}
+\vspace{1em}
+\hrule
+
+\newpage
+
+\section{Hints} 
+\vspace{1em}
+\begin{enumerate}
+    \stepcounter{enumi}
+    \item No. Since every convergent geometric series is absolutely convergent, it is unaffected by rearrangements. 
+    \item The series of credit-debit can be written as:
+    $$\sum_{n=2}^\infty(-1)^{n}\frac{n}{n^2-1}$$
+    The sequence $\displaystyle \left\{\frac{n}{n^2+1}\right\}$ is a decreasing sequence that converges to 0. Thus by {\color{blue} 2.2}, the series converges. But the series $$\sum_{n=2}^\infty \frac{n}{n^2-1}$$
+    diverges (compare it term by term with the harmonic series). So the given series is conditionally convergent. And by exercise 7, the series can diverge when rearranged appropriately. Thus the maximum this amount in your bank is $\infty$.
+    \stepcounter{enumi}
+    \item Absolutely convergent, divergent, conditionally convergent.
+    \item No, since we can choose $m^*$ to be any natural number greater than the critical value $m_1$ and it will still converge in the same exact way. So we have not just one another rearrangement that converges to the same point, but infinitely many.
+    \item Use a sequence that diverges to infinity and overshoot and undershoot each term of that sequence. Proof of convergence is identical to what we have done.
+    \item Use two sequences that converge to the targets and then overshoot the sequence converging to the bigger target, and undershoot the sequence converging to the smaller target. 
+\end{enumerate}
+\vspace{1em}
+\hrule
+\end{document}
